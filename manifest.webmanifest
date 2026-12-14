@@ -1,0 +1,11 @@
+{
+  "name": "هوشینو | HOSHINO AI",
+  "short_name": "هوشینو",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101225",
+  "theme_color": "#101225",
+  "description": "هوش بی‌نهایت، همیشه کنار تو."
+}
