@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101225" />
+  <meta name="description" content="هوشینو؛ دستیار هوشمند فارسی، همیشه کنار تو." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>هوشینو | دستیار هوشمند تو</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark">✦</div>
+        <div><div class="brand-name">هوشینو</div><div class="brand-sub">HOSHINO AI</div></div>
+      </div>
+      <button class="new-chat" id="newChat"><span>＋</span> گفت‌وگوی جدید</button>
+      <div class="side-label">گفت‌وگوهای اخیر</div>
+      <div class="history" id="history"><div class="empty-history">هنوز گفت‌وگویی نداری</div></div>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><div class="plan-icon">✧</div><div><b>نسخه آزمایشی</b><small>شروع رایگان هوشینو</small></div><span class="online-dot"></span></div>
+        <div class="side-note">هوش بی‌نهایت، همیشه کنار تو.</div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
+        <div class="mobile-brand"><span class="tiny-mark">✦</span> هوشینو</div>
+        <div class="topbar-spacer"></div>
+        <div class="status-pill"><span class="online-dot"></span> آماده گفت‌وگو</div>
+        <button class="avatar" title="حساب کاربری">م</button>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="hero-orb"><span>✦</span><i></i><b></b></div>
+          <div class="eyebrow">دستیار هوشمند فارسی تو</div>
+          <h1>سلام! من <span>هوشینو</span> هستم.</h1>
+          <p>برای فکر کردن، یاد گرفتن و خلق کردن آماده‌ام.<br/>امروز چطور می‌تونم کمکت کنم؟</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="برای شروع یک کسب‌وکار اینترنتی از کجا شروع کنم؟"><span>↗</span><b>ایده کسب‌وکار</b><small>برای شروع یک کار تازه راهنمایی‌ام کن</small></button>
+            <button class="suggestion" data-prompt="این موضوع را ساده و مرحله‌به‌مرحله توضیح بده: هوش مصنوعی چیست؟"><span>✧</span><b>یادگیری ساده</b><small>موضوعات سخت رو ساده یاد بگیر</small></button>
+            <button class="suggestion" data-prompt="یک متن تبلیغاتی جذاب برای معرفی یک فروشگاه آنلاین بنویس."><span>✎</span><b>تولید محتوا</b><small>متن، ایده و محتوای خلاقانه بساز</small></button>
+            <button class="suggestion" data-prompt="برای این هفته یک برنامه‌ریزی روزانه متعادل پیشنهاد بده."><span>▦</span><b>برنامه‌ریزی</b><small>کارها و زمانت رو مرتب کن</small></button>
+          </div>
+          <div class="demo-warning">نسخه نمایشی — پاسخ‌ها فعلاً آزمایشی هستند و هنوز به مدل هوش مصنوعی آنلاین متصل نشده‌اند.</div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <button type="button" class="attach-btn" title="به‌زودی" aria-label="افزودن فایل">＋</button>
+          <textarea id="messageInput" rows="1" placeholder="پیامت رو برای هوشینو بنویس..." aria-label="پیام شما"></textarea>
+          <button class="send-btn" id="sendBtn" type="submit" aria-label="ارسال پیام">➤</button>
+        </form>
+        <div class="composer-caption">هوشینو ممکنه اشتباه کنه؛ پاسخ‌های مهم رو بررسی کن.</div>
+      </footer>
+    </main>
+  </div>
+  <div class="mobile-backdrop" id="backdrop"></div>
+  <script src="app.js"></script>
+</body>
+</html>
