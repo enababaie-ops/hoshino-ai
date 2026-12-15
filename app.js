@@ -4,7 +4,7 @@ const input = $('#messageInput');
 const messagesEl = $('#messages');
 const welcome = $('#welcome');
 
-const HOSHINO_API = 'https://super-lab-d2df.en-a-babaie.workers.dev/chat';
+const API_URL = 'https://super-lab-d2df.en-a-babaie.workers.dev/chat';
 
 let chats = JSON.parse(localStorage.getItem('hoshino_chats') || '[]');
 let activeChatId = null;
@@ -25,7 +25,7 @@ function renderHistory() {
 
   chats.slice().reverse().forEach(chat => {
     const b = document.createElement('button');
-    b.className = 'history-item';
+    b.className = 'history-item' + (chat.id === activeChatId ? ' active' : '');
     b.textContent = chat.title;
     b.onclick = () => loadChat(chat.id);
     box.appendChild(b);
@@ -42,6 +42,7 @@ function startChat() {
   messagesEl.innerHTML = '';
   welcome.style.display = '';
   save();
+  input.focus();
 }
 
 function loadChat(id) {
@@ -77,6 +78,7 @@ function addMessage(role, text, store = true) {
 
   if (store) {
     let chat = chats.find(c => c.id === activeChatId);
+
     if (!chat) {
       startChat();
       chat = chats.find(c => c.id === activeChatId);
@@ -85,7 +87,7 @@ function addMessage(role, text, store = true) {
     chat.messages.push({ role, text });
 
     if (chat.messages.length === 1) {
-      chat.title = text.slice(0, 30);
+      chat.title = text.slice(0, 30) + (text.length > 30 ? '…' : '');
     }
 
     save();
@@ -99,36 +101,52 @@ async function send(text) {
   if (!activeChatId) startChat();
 
   addMessage('user', text);
+
   input.value = '';
   input.style.height = 'auto';
   $('#sendBtn').disabled = true;
 
-  addMessage('assistant', 'هوشینو در حال فکر کردن است…', false);
+  const loading = document.createElement('div');
+  loading.className = 'message assistant';
+  loading.innerHTML = '<div class="message-avatar">✦</div><div class="bubble">هوشینو در حال فکر کردنه... ✨</div>';
+  messagesEl.appendChild(loading);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
 
   try {
-    const response = await fetch(HOSHINO_API, {
+    const response = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: text })
+      body: JSON.stringify({ message: text, prompt: text })
     });
+
+    if (!response.ok) {
+      throw new Error('خطای سرور: ' + response.status);
+    }
 
     const data = await response.json();
 
-    if (!response.ok) {
-      throw new Error(data.error || 'خطای سرور');
+    const answer =
+      data.response ||
+      data.reply ||
+      data.text ||
+      data.result ||
+      data.output ||
+      (data.message && typeof data.message === 'string' ? data.message : null);
+
+    loading.remove();
+
+    if (!answer) {
+      throw new Error('پاسخ سرور قابل تشخیص نیست.');
     }
 
-    if (!data.reply) {
-      throw new Error('پاسخی دریافت نشد');
-    }
-
-    messagesEl.removeChild(messagesEl.lastElementChild);
-    addMessage('assistant', data.reply);
+    addMessage('assistant', answer);
 
   } catch (error) {
-    messagesEl.removeChild(messagesEl.lastElementChild);
-    addMessage('assistant', 'خطا در اتصال به هوشینو: ' + error.message);
-
+    loading.remove();
+    addMessage(
+      'assistant',
+      'فعلاً نتونستم به موتور هوش مصنوعی وصل بشم. لطفاً اتصال اینترنت و سرور رو بررسی کن و دوباره امتحان کن. 🌱\n\nجزئیات خطا: ' + error.message
+    );
   } finally {
     $('#sendBtn').disabled = false;
     input.focus();
@@ -145,8 +163,8 @@ input.addEventListener('input', () => {
   input.style.height = Math.min(input.scrollHeight, 140) + 'px';
 });
 
-document.querySelectorAll('.suggestion').forEach(b => {
-  b.addEventListener('click', () => send(b.dataset.prompt));
+document.querySelectorAll('.suggestion').forEach(button => {
+  button.addEventListener('click', () => send(button.dataset.prompt));
 });
 
 $('#newChat').addEventListener('click', () => {
