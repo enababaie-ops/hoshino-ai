@@ -1,4 +1,5 @@
-const $ = (s) => document.querySelector(s);
+const $ = s => document.querySelector(s);
+
 const form = $('#chatForm');
 const input = $('#messageInput');
 const messagesEl = $('#messages');
@@ -25,7 +26,7 @@ function renderHistory() {
 
   chats.slice().reverse().forEach(chat => {
     const b = document.createElement('button');
-    b.className = 'history-item' + (chat.id === activeChatId ? ' active' : '');
+    b.className = 'history-item';
     b.textContent = chat.title;
     b.onclick = () => loadChat(chat.id);
     box.appendChild(b);
@@ -34,11 +35,13 @@ function renderHistory() {
 
 function startChat() {
   activeChatId = Date.now().toString();
+
   chats.push({
     id: activeChatId,
     title: 'گفت‌وگوی جدید',
     messages: []
   });
+
   messagesEl.innerHTML = '';
   welcome.style.display = '';
   save();
@@ -50,10 +53,11 @@ function loadChat(id) {
   if (!chat) return;
 
   activeChatId = id;
-  welcome.style.display = chat.messages.length ? 'none' : '';
   messagesEl.innerHTML = '';
+  welcome.style.display = chat.messages.length ? 'none' : '';
 
   chat.messages.forEach(m => addMessage(m.role, m.text, false));
+
   renderHistory();
   closeSidebar();
 }
@@ -62,32 +66,28 @@ function addMessage(role, text, store = true) {
   welcome.style.display = 'none';
 
   const row = document.createElement('div');
-  row.className = 'message ' + (role === 'user' ? 'user' : 'assistant');
+  row.className = 'message ' + role;
 
-  const av = document.createElement('div');
-  av.className = 'message-avatar';
-  av.textContent = role === 'user' ? 'م' : '✦';
+  const avatar = document.createElement('div');
+  avatar.className = 'message-avatar';
+  avatar.textContent = role === 'user' ? 'م' : '✦';
 
   const bubble = document.createElement('div');
   bubble.className = 'bubble';
   bubble.textContent = text;
 
-  row.append(av, bubble);
+  row.append(avatar, bubble);
   messagesEl.appendChild(row);
   messagesEl.scrollTop = messagesEl.scrollHeight;
 
   if (store) {
-    let chat = chats.find(c => c.id === activeChatId);
-
-    if (!chat) {
-      startChat();
-      chat = chats.find(c => c.id === activeChatId);
-    }
+    const chat = chats.find(c => c.id === activeChatId);
+    if (!chat) return;
 
     chat.messages.push({ role, text });
 
     if (chat.messages.length === 1) {
-      chat.title = text.slice(0, 30) + (text.length > 30 ? '…' : '');
+      chat.title = text.slice(0, 30);
     }
 
     save();
@@ -100,6 +100,8 @@ async function send(text) {
 
   if (!activeChatId) startChat();
 
+  const chat = chats.find(c => c.id === activeChatId);
+
   addMessage('user', text);
 
   input.value = '';
@@ -108,45 +110,65 @@ async function send(text) {
 
   const loading = document.createElement('div');
   loading.className = 'message assistant';
-  loading.innerHTML = '<div class="message-avatar">✦</div><div class="bubble">هوشینو در حال فکر کردنه... ✨</div>';
+  loading.innerHTML =
+    '<div class="message-avatar">✦</div><div class="bubble">هوشینو در حال فکر کردنه... ✨</div>';
+
   messagesEl.appendChild(loading);
-  messagesEl.scrollTop = messagesEl.scrollHeight;
 
   try {
+    const history = chat.messages
+      .slice(-12)
+      .map(m => ({
+        role: m.role,
+        content: m.text
+      }));
+
+    history.pop();
+
     const response = await fetch(API_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: text, prompt: text })
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: text,
+        messages: history
+      })
     });
 
-    if (!response.ok) {
-      throw new Error('خطای سرور: ' + response.status);
+    const raw = await response.text();
+
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      throw new Error('پاسخ سرور قابل خواندن نیست: ' + raw.slice(0, 200));
     }
 
-    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.error || 'خطای سرور: ' + response.status);
+    }
 
     const answer =
       data.response ||
-      data.reply ||
-      data.text ||
-      data.result ||
-      data.output ||
-      (data.message && typeof data.message === 'string' ? data.message : null);
-
-    loading.remove();
+      data.choices?.[0]?.message?.content;
 
     if (!answer) {
-      throw new Error('پاسخ سرور قابل تشخیص نیست.');
+      throw new Error('پاسخ هوش مصنوعی خالی است.');
     }
 
+    loading.remove();
     addMessage('assistant', answer);
 
   } catch (error) {
     loading.remove();
+
     addMessage(
       'assistant',
-      'فعلاً نتونستم به موتور هوش مصنوعی وصل بشم. لطفاً اتصال اینترنت و سرور رو بررسی کن و دوباره امتحان کن. 🌱\n\nجزئیات خطا: ' + error.message
+      'در ارتباط با موتور هوش مصنوعی مشکلی پیش آمد:\n' +
+      error.message
     );
+
   } finally {
     $('#sendBtn').disabled = false;
     input.focus();
@@ -160,11 +182,14 @@ form.addEventListener('submit', e => {
 
 input.addEventListener('input', () => {
   input.style.height = 'auto';
-  input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+  input.style.height =
+    Math.min(input.scrollHeight, 140) + 'px';
 });
 
 document.querySelectorAll('.suggestion').forEach(button => {
-  button.addEventListener('click', () => send(button.dataset.prompt));
+  button.addEventListener('click', () => {
+    send(button.dataset.prompt);
+  });
 });
 
 $('#newChat').addEventListener('click', () => {
@@ -183,11 +208,5 @@ $('#menuBtn').addEventListener('click', () => {
 });
 
 $('#backdrop').addEventListener('click', closeSidebar);
-
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
 
 renderHistory();
