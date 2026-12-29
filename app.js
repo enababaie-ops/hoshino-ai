@@ -1,18 +1,23 @@
-const $=s=>document.querySelector(s);
-const API_URL='https://super-lab-d2df.en-a-babaie.workers.dev/chat';
-let chats=JSON.parse(localStorage.getItem('hoshino_chats')||'[]'),activeChatId=null;
-function save(){localStorage.setItem('hoshino_chats',JSON.stringify(chats));}
-function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('#view-'+name)?.classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name));closeSidebar();}
-function openView(name){if(['image','audio','video','docs','slides','sheets'].includes(name)){showView(name);return;}showView(name);}
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.open)));
-document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.view)));
-function startChat(){activeChatId=Date.now().toString();chats.push({id:activeChatId,title:'گفت‌وگوی جدید',messages:[]});$('#messages').innerHTML='';$('#welcome').style.display='';save();}
-function addMessage(role,text,store=true){$('#welcome').style.display='none';const row=document.createElement('div');row.className='message '+role;const avatar=document.createElement('div');avatar.className='message-avatar';avatar.textContent=role==='user'?'م':'✦';const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;row.append(avatar,bubble);$('#messages').append(row);$('#chatArea').scrollTop=$('#chatArea').scrollHeight;if(store){const c=chats.find(x=>x.id===activeChatId);if(c){c.messages.push({role,text});if(c.messages.length===1)c.title=text.slice(0,30);save();}}}
-async function send(text){text=(text||'').trim();if(!text)return;if(!activeChatId)startChat();const chat=chats.find(c=>c.id===activeChatId);addMessage('user',text);const input=$('#messageInput');input.value='';input.style.height='auto';$('#sendBtn').disabled=true;const wait=document.createElement('div');wait.className='message assistant';wait.innerHTML='<div class="message-avatar">✦</div><div class="bubble">هوشینو در حال فکر کردنه... ✨</div>';$('#messages').append(wait);try{const history=chat.messages.slice(-12).map(m=>({role:m.role,content:m.text}));history.pop();const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,messages:history})});const raw=await r.text();let data;try{data=JSON.parse(raw)}catch{throw new Error('پاسخ سرور قابل خواندن نیست.')}if(!r.ok)throw new Error(data.error||'خطای سرور '+r.status);const answer=data.response||data.choices?.[0]?.message?.content;if(!answer)throw new Error('پاسخ خالی است.');wait.remove();addMessage('assistant',answer);}catch(e){wait.remove();addMessage('assistant','در ارتباط با موتور هوش مصنوعی مشکلی پیش آمد:\n'+e.message);}finally{$('#sendBtn').disabled=false;input.focus();}}
-$('#chatForm').addEventListener('submit',e=>{e.preventDefault();send($('#messageInput').value)});
-$('#messageInput').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,140)+'px'});
-document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>send(b.dataset.prompt)));
-$('#newChat').addEventListener('click',()=>{startChat();showView('chat')});
-function closeSidebar(){$('#sidebar').classList.remove('open');$('#backdrop').classList.remove('show');}
-$('#menuBtn').addEventListener('click',()=>{$('#sidebar').classList.add('open');$('#backdrop').classList.add('show')});
-$('#backdrop').addEventListener('click',closeSidebar);
+const $ = s => document.querySelector(s);
+const API_URL = 'https://super-lab-d2df.en-a-babaie.workers.dev/chat';
+const form=$('#chatForm'), input=$('#messageInput'), messagesEl=$('#messages'), welcome=$('#welcome');
+let chats=[]; try{chats=JSON.parse(localStorage.getItem('hoshino_chats')||'[]')}catch{chats=[]}
+let activeChatId=null;
+function save(){localStorage.setItem('hoshino_chats',JSON.stringify(chats));renderHistory()}
+function renderHistory(){const box=$('#history');box.innerHTML='';if(!chats.length){box.innerHTML='<div class="tool small">هنوز گفت‌وگویی نداری</div>';return}chats.slice().reverse().forEach(c=>{const b=document.createElement('button');b.className='history-item';b.textContent=c.title||'گفت‌وگو';b.onclick=()=>loadChat(c.id);box.appendChild(b)})}
+function startChat(){activeChatId=Date.now().toString();chats.push({id:activeChatId,title:'گفت‌وگوی جدید',messages:[]});messagesEl.innerHTML='';welcome.hidden=false;save();input.focus()}
+function loadChat(id){const c=chats.find(x=>x.id===id);if(!c)return;activeChatId=id;messagesEl.innerHTML='';welcome.hidden=!!c.messages.length;c.messages.forEach(m=>addMessage(m.role,m.text,false));closeSidebar()}
+function addMessage(role,text,store=true){welcome.hidden=true;const row=document.createElement('div');row.className='message '+role;const av=document.createElement('div');av.className='message-avatar';av.textContent=role==='user'?'م':'✦';const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=String(text);row.append(av,bubble);messagesEl.appendChild(row);$('#content').scrollTop=$('#content').scrollHeight;if(store){const c=chats.find(x=>x.id===activeChatId);if(c){c.messages.push({role,text:String(text)});if(c.messages.length===1)c.title=String(text).slice(0,32);save()}}return row}
+async function send(text){text=(text||'').trim();if(!text)return;if(!activeChatId)startChat();const c=chats.find(x=>x.id===activeChatId);addMessage('user',text);input.value='';input.style.height='auto';$('#sendBtn').disabled=true;const loading=addMessage('assistant','هوشینو در حال فکر کردنه... ✨',false);
+try{const history=c.messages.slice(0,-1).slice(-10).map(m=>({role:m.role,content:m.text}));const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,messages:history})});const raw=await r.text();let data;try{data=JSON.parse(raw)}catch{throw new Error('پاسخ سرور قابل خواندن نیست: '+raw.slice(0,160))}if(!r.ok)throw new Error(data.error||data.message||('خطای سرور '+r.status));const answer=data.response||data.reply||data.output_text||data.choices?.[0]?.message?.content;if(typeof answer!=='string'||!answer.trim())throw new Error('پاسخ هوش مصنوعی خالی است.');loading.remove();addMessage('assistant',answer)}
+catch(e){loading.remove();addMessage('assistant','در اتصال به موتور هوش مصنوعی مشکلی پیش آمد.\\n'+e.message)}
+finally{$('#sendBtn').disabled=false;input.focus()}}
+form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
+input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,140)+'px'});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.prompt)));
+$('#newChat').addEventListener('click',()=>{startChat();closeSidebar()});
+function closeSidebar(){$('#sidebar').classList.remove('open');$('#backdrop').classList.remove('show')}
+$('#menuBtn').addEventListener('click',()=>{$('#sidebar').classList.add('open');$('#backdrop').classList.add('show')});$('#backdrop').addEventListener('click',closeSidebar);
+const descriptions={image:'ابزار ساخت و ویرایش تصویر هنوز به سرویس تولید تصویر متصل نشده است. رابط و جایگاه این ابزار آماده شده و اتصال موتور تصویر در مرحله بعد انجام می‌شود.',audio:'ابزار صدا، گفتار و موسیقی هنوز به موتور صوتی متصل نشده است.',video:'ساخت و ویرایش ویدیو هنوز به سرویس ویدیویی متصل نشده است.',docs:'بخش ساخت و تحلیل فایل‌های Word، PDF و Excel در حال آماده‌سازی اتصال پردازش فایل است.',slides:'ساخت پاورپوینت در مرحله توسعه است.'};
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tool]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const key=b.dataset.tool;const n=$('#toolNotice');if(key==='chat'){n.hidden=true;welcome.hidden=messagesEl.children.length>0?true:false;$('#chatForm').style.display='flex'}else{welcome.hidden=true;n.hidden=false;n.textContent=descriptions[key]||'این ابزار در حال توسعه است.';$('#chatForm').style.display='none'}closeSidebar()}));
+renderHistory();

@@ -1,85 +1,47 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101225">
-<meta name="description" content="هوشینو؛ دستیار هوش مصنوعی چندمنظوره فارسی برای گفت‌وگو، تصویر، صدا، ویدیو و ساخت اسناد.">
+<meta name="description" content="هوشینو؛ دستیار هوشمند فارسی برای گفت‌وگو، خلق و کار.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
 <title>هوشینو | دستیار هوشمند تو</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="layout">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand"><div class="logo">✦</div><div><b>هوشینو</b><small>HOSHINO AI</small></div></div>
-    <button class="new-chat" id="newChat">＋ گفت‌وگوی جدید</button>
-    <div class="nav-title">فضای کاری</div>
-    <button class="nav-item active" data-view="home">⌂ <span>خانه</span></button>
-    <button class="nav-item" data-view="chat">◉ <span>گفت‌وگوی هوشمند</span></button>
-    <div class="nav-title">استودیوهای خلاقیت</div>
-    <button class="nav-item" data-view="image">▧ <span>تصویر</span><em>به‌زودی</em></button>
-    <button class="nav-item" data-view="audio">♫ <span>موسیقی و صدا</span><em>به‌زودی</em></button>
-    <button class="nav-item" data-view="video">▣ <span>ویدیو</span><em>به‌زودی</em></button>
-    <div class="nav-title">ابزارهای کاری</div>
-    <button class="nav-item" data-view="docs">▤ <span>Word و PDF</span><em>به‌زودی</em></button>
-    <button class="nav-item" data-view="slides">▥ <span>پاورپوینت</span><em>به‌زودی</em></button>
-    <button class="nav-item" data-view="sheets">▦ <span>Excel و تحلیل</span><em>به‌زودی</em></button>
-    <div class="side-bottom"><div class="status"><i></i> موتور گفت‌وگو متصل است</div><small>هوش بی‌نهایت، همیشه کنار تو.</small></div>
-  </aside>
-
-  <main class="main">
-    <header class="topbar">
-      <button class="menu" id="menuBtn" aria-label="منو">☰</button>
-      <div class="mobile-brand">✦ هوشینو</div>
-      <div class="top-spacer"></div><span class="badge"><i></i> نسخه در حال توسعه</span>
-    </header>
-
-    <section class="view active" id="view-home">
-      <div class="hero">
-        <div class="hero-kicker">HOSHINO AI WORKSPACE</div>
-        <h1>سلام! به <span>هوشینو</span> خوش اومدی.</h1>
-        <p>از یک گفت‌وگوی هوشمند تا خلق محتوا و آماده‌کردن فایل‌های حرفه‌ای؛ همه‌چیز در یک فضای کاری.</p>
-        <button class="primary" data-open="chat">شروع گفت‌وگو <b>←</b></button>
-      </div>
-      <div class="section-head"><div><h2>با هوشینو چه کاری داری؟</h2><p>یک ابزار را انتخاب کن تا وارد فضای مخصوصش شوی.</p></div></div>
-      <div class="tool-grid">
-        <button class="tool-card featured" data-open="chat"><span class="tool-icon">◉</span><b>گفت‌وگوی هوشمند</b><small>پرسش، یادگیری، ایده‌پردازی و نوشتن</small><strong>آماده استفاده ←</strong></button>
-        <button class="tool-card" data-open="image"><span class="tool-icon">▧</span><b>ساخت و ویرایش تصویر</b><small>تولید تصویر، پوستر و ویرایش عکس</small><strong>در حال توسعه</strong></button>
-        <button class="tool-card" data-open="audio"><span class="tool-icon">♫</span><b>موسیقی و صدا</b><small>ساخت موسیقی، گفتار و تبدیل صدا</small><strong>در حال توسعه</strong></button>
-        <button class="tool-card" data-open="video"><span class="tool-icon">▣</span><b>ساخت ویدیو</b><small>تبدیل متن و تصویر به ویدیو</small><strong>در حال توسعه</strong></button>
-        <button class="tool-card" data-open="docs"><span class="tool-icon">▤</span><b>اسناد و گزارش‌ها</b><small>ساخت Word، PDF و گزارش حرفه‌ای</small><strong>در حال توسعه</strong></button>
-        <button class="tool-card" data-open="slides"><span class="tool-icon">▥</span><b>پاورپوینت</b><small>ساخت ارائه و اسلایدهای مرتب</small><strong>در حال توسعه</strong></button>
-        <button class="tool-card" data-open="sheets"><span class="tool-icon">▦</span><b>Excel و تحلیل داده</b><small>جدول، محاسبه و گزارش تحلیلی</small><strong>در حال توسعه</strong></button>
-      </div>
-      <div class="notice"><b>شفاف و مرحله‌ای می‌سازیمش</b><span>در این نسخه، گفت‌وگوی متنی فعال است. ابزارهای دیگر فعلاً نمای معرفی دارند و تا زمان اتصال موتور اختصاصی، خروجی واقعی تولید نمی‌کنند.</span></div>
-    </section>
-
-    <section class="view" id="view-chat">
-      <div class="chat-heading"><div><span class="hero-kicker">HOSHINO CHAT</span><h1>گفت‌وگوی هوشمند</h1><p>سؤالت رو بنویس؛ هوشینو همراهته.</p></div></div>
-      <div class="chat-area" id="chatArea">
-        <div class="welcome" id="welcome">
-          <div class="orb">✦</div><h2>از کجا شروع کنیم؟</h2><p>می‌تونی سؤال بپرسی، متن بنویسی یا برای یک موضوع ایده بگیری.</p>
-          <div class="suggestions">
-            <button class="suggestion" data-prompt="یک برنامه یادگیری هوش مصنوعی برای مبتدی‌ها طراحی کن.">✧ برنامه یادگیری</button>
-            <button class="suggestion" data-prompt="یک متن تبلیغاتی حرفه‌ای برای فروشگاه آنلاین بنویس.">✎ تولید محتوا</button>
-            <button class="suggestion" data-prompt="این موضوع را ساده و مرحله‌به‌مرحله توضیح بده: هوش مصنوعی چیست؟">◈ توضیح یک موضوع</button>
-            <button class="suggestion" data-prompt="برای یک کسب‌وکار کوچک پنج ایده کم‌هزینه پیشنهاد بده.">↗ ایده کسب‌وکار</button>
-          </div>
-        </div>
-        <div class="messages" id="messages" aria-live="polite"></div>
-      </div>
-      <footer class="composer-wrap"><form class="composer" id="chatForm"><textarea id="messageInput" rows="1" placeholder="پیامت رو برای هوشینو بنویس..." aria-label="پیام شما"></textarea><button class="send-btn" id="sendBtn" type="submit">➤</button></form><small>هوشینو ممکنه اشتباه کنه؛ پاسخ‌های مهم رو بررسی کن.</small></footer>
-    </section>
-
-    <section class="view tool-placeholder" id="view-image"><div class="placeholder-icon">▧</div><span class="hero-kicker">IMAGE STUDIO</span><h1>استودیوی تصویر</h1><p>ساخت و ویرایش تصویر با هوش مصنوعی در نقشه توسعه هوشینو قرار دارد.</p><div class="coming">این ابزار هنوز به موتور تولید تصویر متصل نشده است.</div><button class="secondary" data-open="home">بازگشت به خانه</button></section>
-    <section class="view tool-placeholder" id="view-audio"><div class="placeholder-icon">♫</div><span class="hero-kicker">AUDIO STUDIO</span><h1>استودیوی موسیقی و صدا</h1><p>تولید موسیقی، تبدیل متن به گفتار و پردازش صدا.</p><div class="coming">این ابزار هنوز به سرویس صوتی متصل نشده است.</div><button class="secondary" data-open="home">بازگشت به خانه</button></section>
-    <section class="view tool-placeholder" id="view-video"><div class="placeholder-icon">▣</div><span class="hero-kicker">VIDEO STUDIO</span><h1>استودیوی ویدیو</h1><p>ساخت ویدیو از متن یا تصویر و ابزارهای تدوین هوشمند.</p><div class="coming">این ابزار هنوز به موتور تولید ویدیو متصل نشده است.</div><button class="secondary" data-open="home">بازگشت به خانه</button></section>
-    <section class="view tool-placeholder" id="view-docs"><div class="placeholder-icon">▤</div><span class="hero-kicker">DOCUMENT STUDIO</span><h1>ساخت اسناد و گزارش‌ها</h1><p>تولید فایل‌های Word و PDF، گزارش، رزومه و متن‌های حرفه‌ای.</p><div class="coming">خروجی فایل در مرحله بعد به این بخش اضافه می‌شود.</div><button class="secondary" data-open="home">بازگشت به خانه</button></section>
-    <section class="view tool-placeholder" id="view-slides"><div class="placeholder-icon">▥</div><span class="hero-kicker">PRESENTATION STUDIO</span><h1>استودیوی پاورپوینت</h1><p>ساخت ارائه‌های چنداسلایدی با ساختار و طراحی منظم.</p><div class="coming">تولید فایل پاورپوینت هنوز فعال نشده است.</div><button class="secondary" data-open="home">بازگشت به خانه</button></section>
-    <section class="view tool-placeholder" id="view-sheets"><div class="placeholder-icon">▦</div><span class="hero-kicker">DATA STUDIO</span><h1>Excel و تحلیل داده</h1><p>تحلیل جدول‌ها، محاسبات و تهیه گزارش از داده‌ها.</p><div class="coming">ابزار تحلیل فایل در مرحله بعد اضافه می‌شود.</div><button class="secondary" data-open="home">بازگشت به خانه</button></section>
-  </main>
-</div>
-<div class="backdrop" id="backdrop"></div>
-<script src="app.js"></script>
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><span class="logo" aria-label="نشان هوشینو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/><path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z"/></svg></span><div><b>هوشینو</b><small>HOSHINO AI</small></div></div>
+ <button class="new-chat" id="newChat">＋ گفت‌وگوی جدید</button>
+ <div class="label">ابزارهای هوشینو</div>
+ <nav class="tools">
+  <button class="tool active" data-tool="chat"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></span><span><b>گفت‌وگوی هوشمند</b><small>پرسش، ترجمه، تحقیق و کدنویسی</small></span></button>
+  <button class="tool" data-tool="image"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span><b>ساخت و ویرایش تصویر</b><small>به‌زودی فعال می‌شود</small></span></button>
+  <button class="tool" data-tool="audio"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span><b>صدا و موسیقی</b><small>به‌زودی فعال می‌شود</small></span></button>
+  <button class="tool" data-tool="video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg></span><span><b>ساخت ویدیو</b><small>به‌زودی فعال می‌شود</small></span></button>
+  <button class="tool" data-tool="docs"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span><b>اسناد و فایل‌ها</b><small>Word، PDF و Excel</small></span></button>
+  <button class="tool" data-tool="slides"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8M8 8h8M8 12h5"/></svg></span><span><b>ارائه و پاورپوینت</b><small>به‌زودی فعال می‌شود</small></span></button>
+ </nav>
+ <div class="label">گفت‌وگوهای اخیر</div><div class="history" id="history"></div>
+ <div class="sidebar-foot">نسخه آزمایشی هوشینو · شروع رایگان</div>
+</aside>
+<main class="main">
+ <header class="topbar"><button id="menuBtn" class="menu">☰</button><div class="mobile-brand"><span class="mini-mark">✦</span> هوشینو</div><div class="spacer"></div><span class="status"><i></i> دستیار هوشمند</span></header>
+ <section class="content" id="content">
+  <section class="welcome" id="welcome">
+   <div class="orb">✦</div><div class="eyebrow">دستیار هوشمند فارسی تو</div>
+   <h1>سلام! من <em>هوشینو</em> هستم.</h1>
+   <p>برای فکر کردن، یاد گرفتن و خلق کردن آماده‌ام.<br>از کجا شروع کنیم؟</p>
+   <div class="quick-grid">
+    <button class="quick" data-prompt="هوش مصنوعی را ساده و با مثال توضیح بده."><b>✧ یادگیری و آموزش</b><small>موضوعات سخت رو ساده یاد بگیر</small></button>
+    <button class="quick" data-prompt="برای شروع یک کسب‌وکار اینترنتی یک برنامه عملی پیشنهاد بده."><b>↗ ایده و کسب‌وکار</b><small>ایده‌هات رو به برنامه تبدیل کن</small></button>
+    <button class="quick" data-prompt="یک متن تبلیغاتی جذاب برای فروشگاه آنلاین بنویس."><b>✎ تولید محتوا</b><small>متن و محتوای خلاقانه بساز</small></button>
+    <button class="quick" data-prompt="یک برنامه هفتگی متعادل برای من طراحی کن."><b>▦ برنامه‌ریزی</b><small>کارها و زمانت رو مرتب کن</small></button>
+   </div>
+   <div class="notice">چت هوشمند به سرور هوشینو متصل می‌شود. ابزارهای تصویر، صدا و ویدیو هنوز در حال توسعه‌اند.</div>
+  </section>
+  <div id="messages" class="messages" aria-live="polite"></div>
+  <section id="toolNotice" class="tool-notice" hidden></section>
+ </section>
+ <footer class="composer-wrap"><form id="chatForm" class="composer"><textarea id="messageInput" rows="1" placeholder="پیامت رو برای هوشینو بنویس..." aria-label="پیام شما"></textarea><button id="sendBtn" type="submit" aria-label="ارسال">➤</button></form><div class="caption">هوشینو ممکنه اشتباه کنه؛ پاسخ‌های مهم رو بررسی کن.</div></footer>
+</main></div><div class="backdrop" id="backdrop"></div><script src="app.js"></script>
 </body></html>
