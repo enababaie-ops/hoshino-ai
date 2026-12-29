@@ -1,64 +1,134 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#101225" />
-  <meta name="description" content="هوشینو؛ دستیار هوشمند فارسی، همیشه کنار تو." />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101225">
+  <meta name="description" content="هوشینو؛ دستیار هوشمند فارسی، همیشه کنار تو.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css?v=4">
   <title>هوشینو | دستیار هوشمند تو</title>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <div class="brand-row">
-        <div class="brand-mark" aria-label="نشان هوشینو"><svg viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/><path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z"/></svg></div>
-        <div><div class="brand-name">هوشینو</div><div class="brand-sub">HOSHINO AI</div></div>
-      </div>
-      <button class="new-chat" id="newChat"><span class="plus-icon">＋</span> گفت‌وگوی جدید</button>
-      <div class="side-label">گفت‌وگوهای اخیر</div>
-      <div class="history" id="history"><div class="empty-history">هنوز گفت‌وگویی نداری</div></div>
-      <div class="sidebar-bottom">
-        <div class="plan-card"><div class="plan-icon"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.6 9.4 21.2 12l-6.6 2.6L12 21.2l-2.6-6.6L2.8 12l6.6-2.6L12 2.8Z"/></svg></div><div><b>نسخه آزمایشی</b><small>شروع رایگان هوشینو</small></div><span class="online-dot"></span></div>
-        <div class="side-note">هوش بی‌نهایت، همیشه کنار تو.</div>
-      </div>
-    </aside>
-    <main class="main-panel">
-      <header class="topbar">
-        <button class="icon-btn menu-btn" id="menuBtn" aria-label="باز کردن منو"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-        <div class="mobile-brand"><span class="tiny-mark">✦</span> هوشینو</div>
-        <div class="topbar-spacer"></div>
-        <div class="status-pill"><span class="online-dot"></span> آماده گفت‌وگو</div>
-        <button class="avatar" title="حساب کاربری" aria-label="حساب کاربری"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.3"/><path d="M5 20c.7-3.5 3.1-5.3 7-5.3s6.3 1.8 7 5.3"/></svg></button>
-      </header>
-      <section class="chat-area" id="chatArea">
-        <div class="welcome" id="welcome">
-          <div class="hero-orb"><span>✦</span><i></i><b></b></div>
-          <div class="eyebrow">دستیار هوشمند فارسی تو</div>
-          <h1>سلام! من <span>هوشینو</span> هستم.</h1>
-          <p>برای فکر کردن، یاد گرفتن و خلق کردن آماده‌ام.<br/>امروز چطور می‌تونم کمکت کنم؟</p>
-          <div class="suggestions">
-            <button class="suggestion" data-prompt="برای شروع یک کسب‌وکار اینترنتی از کجا شروع کنم؟"><span class="suggestion-icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span><b>ایده کسب‌وکار</b><small>برای شروع یک کار تازه راهنمایی‌ام کن</small></button>
-            <button class="suggestion" data-prompt="این موضوع را ساده و مرحله‌به‌مرحله توضیح بده: هوش مصنوعی چیست؟"><span class="suggestion-icon"><svg viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg></span><b>یادگیری ساده</b><small>موضوعات سخت رو ساده یاد بگیر</small></button>
-            <button class="suggestion" data-prompt="یک متن تبلیغاتی جذاب برای معرفی یک فروشگاه آنلاین بنویس."><span class="suggestion-icon"><svg viewBox="0 0 24 24"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/><path d="m14 7 3 3"/></svg></span><b>تولید محتوا</b><small>متن، ایده و محتوای خلاقانه بساز</small></button>
-            <button class="suggestion" data-prompt="برای این هفته یک برنامه‌ریزی روزانه متعادل پیشنهاد بده."><span class="suggestion-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18M8 13h3M8 17h7"/></svg></span><b>برنامه‌ریزی</b><small>کارها و زمانت رو مرتب کن</small></button>
-          </div>
-          <div class="demo-warning">نسخه نمایشی — پاسخ‌ها فعلاً آزمایشی هستند و هنوز به مدل هوش مصنوعی آنلاین متصل نشده‌اند.</div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-row">
+      <div class="brand-mark" aria-label="نشان هوشینو"><svg viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/><path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z"/></svg></div>
+      <div><div class="brand-name">هوشینو</div><div class="brand-sub">HOSHINO AI</div></div>
+    </div>
+    <button class="new-chat" id="newChat"><span class="plus-icon">＋</span> گفت‌وگوی جدید</button>
+    <div class="side-label">گفت‌وگوهای اخیر</div>
+    <div class="history" id="history"><div class="empty-history">هنوز گفت‌وگویی نداری</div></div>
+    <div class="sidebar-bottom">
+      <div class="plan-card"><div class="plan-icon">✦</div><div><b>نسخه آزمایشی</b><small>شروع رایگان هوشینو</small></div><span class="online-dot"></span></div>
+      <div class="side-note">هوش بی‌نهایت، همیشه کنار تو.</div>
+    </div>
+  </aside>
+
+  <main class="main-panel">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="باز کردن منو"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="mobile-brand"><span class="tiny-mark">✦</span> هوشینو</div>
+      <div class="topbar-spacer"></div>
+      <div class="status-pill"><span class="online-dot"></span> دستیار هوشمند</div>
+      <div class="avatar" aria-label="حساب کاربری">م</div>
+    </header>
+
+    <section class="dashboard" id="dashboard">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> فضای خلاقیت و هوش مصنوعی</div>
+          <h1>سلام! به <span>هوشینو</span> خوش اومدی.</h1>
+          <p>ایده‌هات رو به نتیجه تبدیل کن؛ از گفتگو و نوشتن تا خلق محتوا و تحلیل.</p>
         </div>
-        <div class="messages" id="messages" aria-live="polite"></div>
-      </section>
-      <footer class="composer-wrap">
-        <form class="composer" id="chatForm">
-          <button type="button" class="attach-btn" title="به‌زودی" aria-label="افزودن فایل"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-          <textarea id="messageInput" rows="1" placeholder="پیامت رو برای هوشینو بنویس..." aria-label="پیام شما"></textarea>
-          <button class="send-btn" id="sendBtn" type="submit" aria-label="ارسال پیام"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
-        </form>
-        <div class="composer-caption">هوشینو ممکنه اشتباه کنه؛ پاسخ‌های مهم رو بررسی کن.</div>
-      </footer>
-    </main>
-  </div>
-  <div class="mobile-backdrop" id="backdrop"></div>
-  <script src="app.js"></script>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core">✦</div><i class="spark s1">✧</i><i class="spark s2">✦</i></div>
+      </div>
+
+      <div class="section-heading"><div><h2>ابزارهای هوشینو</h2><p>برای شروع، یکی از فضاهای زیر رو انتخاب کن</p></div><span class="beta-tag">نسخه آزمایشی</span></div>
+
+      <div class="tool-grid">
+        <button class="tool-card featured" data-tool="chat">
+          <span class="tool-icon purple"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></span>
+          <span class="tool-text"><b>گفت‌وگوی هوشمند</b><small>پرسش، پاسخ، ترجمه، تحقیق و برنامه‌نویسی</small></span><span class="tool-arrow">←</span>
+        </button>
+        <button class="tool-card" data-tool="image">
+          <span class="tool-icon cyan"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+          <span class="tool-text"><b>ساخت و ویرایش تصویر</b><small>ایده‌پردازی بصری، پوستر و طراحی</small></span><span class="tool-arrow">←</span>
+        </button>
+        <button class="tool-card" data-tool="audio">
+          <span class="tool-icon pink"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+          <span class="tool-text"><b>صدا و موسیقی</b><small>صوت، گویندگی و ایده‌های موسیقایی</small></span><span class="tool-arrow">←</span>
+        </button>
+        <button class="tool-card" data-tool="video">
+          <span class="tool-icon orange"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg></span>
+          <span class="tool-text"><b>ساخت ویدیو</b><small>سناریو، کلیپ و محتوای ویدیویی</small></span><span class="tool-arrow">←</span>
+        </button>
+        <button class="tool-card" data-tool="docs">
+          <span class="tool-icon blue"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg></span>
+          <span class="tool-text"><b>اسناد و فایل‌ها</b><small>Word، PDF، رزومه و گزارش</small></span><span class="tool-arrow">←</span>
+        </button>
+        <button class="tool-card" data-tool="slides">
+          <span class="tool-icon yellow"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 9h8M8 12h5"/></svg></span>
+          <span class="tool-text"><b>ارائه و پاورپوینت</b><small>ساختار اسلاید و ارائه حرفه‌ای</small></span><span class="tool-arrow">←</span>
+        </button>
+        <button class="tool-card" data-tool="data">
+          <span class="tool-icon green"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span>
+          <span class="tool-text"><b>اکسل و تحلیل داده</b><small>جدول، فرمول، تحلیل و گزارش</small></span><span class="tool-arrow">←</span>
+        </button>
+        <button class="tool-card" data-tool="ideas">
+          <span class="tool-icon violet"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 14.5A7 7 0 1 1 15.5 14.5c-1 .7-1.5 1.5-1.5 2.5h-4c0-1-.5-1.8-1.5-2.5Z"/></svg></span>
+          <span class="tool-text"><b>ایده‌پردازی و برنامه‌ریزی</b><small>فکر تازه، هدف‌گذاری و نظم روزانه</small></span><span class="tool-arrow">←</span>
+        </button>
+      </div>
+      <div class="notice"><span class="notice-icon">✦</span><div><b>هوشینو در حال توسعه است</b><p>در این نسخه، گفت‌وگوی هوشمند به سرور متصل است. ابزارهای تصویر، صدا، ویدیو و فایل فعلاً در مرحله آماده‌سازی‌اند و هنوز خروجی واقعی تولید نمی‌کنند.</p></div></div>
+    </section>
+
+    <section class="chat-area" id="chatArea">
+      <div class="welcome" id="welcome">
+        <div class="hero-orb"><span>✦</span><i></i><b></b></div>
+        <div class="eyebrow">دستیار هوشمند فارسی تو</div>
+        <h1>سلام! من <span>هوشینو</span> هستم.</h1>
+        <p>برای فکر کردن، یاد گرفتن و خلق کردن آماده‌ام.<br>امروز چطور می‌تونم کمکت کنم؟</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="برای شروع یک کسب‌وکار اینترنتی از کجا شروع کنم؟"><span class="suggestion-icon">↗</span><b>ایده کسب‌وکار</b><small>برای شروع یک کار تازه راهنمایی‌ام کن</small></button>
+          <button class="suggestion" data-prompt="این موضوع را ساده و مرحله‌به‌مرحله توضیح بده: هوش مصنوعی چیست؟"><span class="suggestion-icon">✧</span><b>یادگیری ساده</b><small>موضوعات سخت رو ساده یاد بگیر</small></button>
+          <button class="suggestion" data-prompt="یک متن تبلیغاتی جذاب برای معرفی یک فروشگاه آنلاین بنویس."><span class="suggestion-icon">✎</span><b>تولید محتوا</b><small>متن، ایده و محتوای خلاقانه بساز</small></button>
+          <button class="suggestion" data-prompt="برای این هفته یک برنامه‌ریزی روزانه متعادل پیشنهاد بده."><span class="suggestion-icon">▦</span><b>برنامه‌ریزی</b><small>کارها و زمانت رو مرتب کن</small></button>
+        </div>
+      </div>
+      <div class="messages" id="messages" aria-live="polite"></div>
+    </section>
+
+    <footer class="composer-wrap" id="composerWrap">
+      <form class="composer" id="chatForm">
+        <button type="button" class="attach-btn" title="به‌زودی" aria-label="افزودن فایل"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <textarea id="messageInput" rows="1" placeholder="پیامت رو برای هوشینو بنویس..." aria-label="پیام شما"></textarea>
+        <button class="send-btn" id="sendBtn" type="submit" aria-label="ارسال پیام"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </form>
+      <div class="composer-caption">هوشینو ممکنه اشتباه کنه؛ پاسخ‌های مهم رو بررسی کن.</div>
+    </footer>
+  </main>
+</div>
+<div class="mobile-backdrop" id="backdrop"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+<script>
+(() => {
+  const dashboard = document.getElementById('dashboard');
+  const chatArea = document.getElementById('chatArea');
+  const composer = document.getElementById('composerWrap');
+  const toast = document.getElementById('toast');
+  const showChat = () => { dashboard.hidden = true; chatArea.classList.add('chat-mode'); composer.classList.add('chat-mode'); };
+  const showDashboard = () => { dashboard.hidden = false; chatArea.classList.remove('chat-mode'); composer.classList.remove('chat-mode'); };
+  document.querySelectorAll('[data-tool]').forEach(card => card.addEventListener('click', () => {
+    if (card.dataset.tool === 'chat') { showChat(); document.getElementById('messageInput').focus(); return; }
+    toast.textContent = 'این ابزار هنوز به موتور تولید متصل نشده؛ در نسخه‌های بعدی فعال می‌شه.';
+    toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 3200);
+  }));
+  document.getElementById('newChat').addEventListener('click', showChat);
+  document.querySelector('.mobile-brand').addEventListener('click', showDashboard);
+  const oldRender = window.renderHistory;
+})();
+</script>
 </body>
 </html>
