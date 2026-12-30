@@ -14,307 +14,300 @@ let activeChatId = null;
 let isSending = false;
 
 try {
-chats = JSON.parse(localStorage.getItem('hoshino_chats') || '[]');
-if (!Array.isArray(chats)) chats = [];
+  chats = JSON.parse(localStorage.getItem('hoshino_chats') || '[]');
+  if (!Array.isArray(chats)) chats = [];
 } catch (error) {
-chats = [];
+  chats = [];
 }
 
 function save() {
-try {
-localStorage.setItem('hoshino_chats', JSON.stringify(chats));
-} catch (error) {
-console.error('خطا در ذخیره تاریخچه:', error);
-}
-renderHistory();
+  try {
+    localStorage.setItem('hoshino_chats', JSON.stringify(chats));
+  } catch (error) {
+    console.error(error);
+  }
+  renderHistory();
 }
 
 function renderHistory() {
-const box = $('#history');
-if (!box) return;
+  const box = $('#history');
+  if (!box) return;
 
-box.innerHTML = '';
+  box.innerHTML = '';
 
-chats.slice().reverse().forEach(chat => {
-const button = document.createElement('button');
-button.className = 'history-item';
-button.textContent = chat.title || 'گفت‌وگو';
-button.type = 'button';
-button.addEventListener('click', () => loadChat(chat.id));
-box.appendChild(button);
-});
+  chats.slice().reverse().forEach(chat => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'history-item';
+    button.textContent = chat.title || 'گفت‌وگو';
+    button.addEventListener('click', () => loadChat(chat.id));
+    box.appendChild(button);
+  });
 }
 
 function startChat() {
-activeChatId = Date.now().toString();
+  activeChatId = Date.now().toString();
 
-chats.push({
-id: activeChatId,
-title: 'گفت‌وگوی جدید',
-messages: []
-});
-
-if (messagesEl) messagesEl.innerHTML = '';
-if (welcome) welcome.hidden = false;
-
-save();
-}
-
-function loadChat(id) {
-const chat = chats.find(item => item.id === id);
-if (!chat) return;
-
-activeChatId = id;
-
-if (messagesEl) messagesEl.innerHTML = '';
-if (welcome) welcome.hidden = chat.messages.length > 0;
-
-chat.messages.forEach(message => {
-addMessage(message.role, message.text, false);
-});
-
-showChat();
-closeSidebar();
-}
-
-function addMessage(role, text, store = true) {
-if (!messagesEl) return null;
-
-if (welcome) welcome.hidden = true;
-
-const row = document.createElement('div');
-row.className = 'message ' + role;
-
-const avatar = document.createElement('div');
-avatar.className = 'message-avatar';
-avatar.textContent = role === 'user' ? 'م' : '✦';
-
-const bubble = document.createElement('div');
-bubble.className = 'bubble';
-bubble.textContent = String(text);
-
-row.appendChild(avatar);
-row.appendChild(bubble);
-messagesEl.appendChild(row);
-
-if (chatArea) {
-chatArea.scrollTop = chatArea.scrollHeight;
-}
-
-if (store) {
-const chat = chats.find(item => item.id === activeChatId);
-
-if (chat) {
-  chat.messages.push({
-    role: role,
-    text: String(text)
+  chats.push({
+    id: activeChatId,
+    title: 'گفت‌وگوی جدید',
+    messages: []
   });
 
-  if (chat.messages.length === 1) {
-    chat.title = String(text).slice(0, 35);
-  }
+  if (messagesEl) messagesEl.innerHTML = '';
+  if (welcome) welcome.hidden = false;
 
   save();
 }
 
+function loadChat(id) {
+  const chat = chats.find(item => item.id === id);
+  if (!chat) return;
+
+  activeChatId = id;
+
+  if (messagesEl) messagesEl.innerHTML = '';
+  if (welcome) welcome.hidden = chat.messages.length > 0;
+
+  chat.messages.forEach(message => {
+    addMessage(message.role, message.text, false);
+  });
+
+  showChat();
+  closeSidebar();
 }
 
-return row;
+function addMessage(role, text, store = true) {
+  if (!messagesEl) return null;
+
+  if (welcome) welcome.hidden = true;
+
+  const row = document.createElement('div');
+  row.className = 'message ' + role;
+
+  const avatar = document.createElement('div');
+  avatar.className = 'message-avatar';
+  avatar.textContent = role === 'user' ? 'م' : '✦';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.textContent = String(text);
+
+  row.appendChild(avatar);
+  row.appendChild(bubble);
+  messagesEl.appendChild(row);
+
+  if (chatArea) {
+    chatArea.scrollTop = chatArea.scrollHeight;
+  }
+
+  if (store) {
+    const chat = chats.find(item => item.id === activeChatId);
+
+    if (chat) {
+      chat.messages.push({
+        role: role,
+        text: String(text)
+      });
+
+      if (chat.messages.length === 1) {
+        chat.title = String(text).slice(0, 35);
+      }
+
+      save();
+    }
+  }
+
+  return row;
 }
 
 function showChat() {
-const dashboard = $('#dashboard');
-const area = $('#chatArea');
-const composer = $('#composerWrap');
+  const dashboard = $('#dashboard');
+  const composer = $('#composerWrap');
 
-if (dashboard) dashboard.hidden = true;
-if (area) area.classList.add('chat-mode');
-if (composer) composer.classList.add('chat-mode');
-
-if (input) input.focus();
+  if (dashboard) dashboard.hidden = true;
+  if (chatArea) chatArea.classList.add('chat-mode');
+  if (composer) composer.classList.add('chat-mode');
 }
 
 function showDashboard() {
-const dashboard = $('#dashboard');
-const area = $('#chatArea');
-const composer = $('#composerWrap');
+  const dashboard = $('#dashboard');
+  const composer = $('#composerWrap');
 
-if (dashboard) dashboard.hidden = false;
-if (area) area.classList.remove('chat-mode');
-if (composer) composer.classList.remove('chat-mode');
+  if (dashboard) dashboard.hidden = false;
+  if (chatArea) chatArea.classList.remove('chat-mode');
+  if (composer) composer.classList.remove('chat-mode');
 }
 
 async function send(text) {
-text = String(text || '').trim();
+  text = String(text || '').trim();
 
-if (!text || isSending) return;
+  if (!text || isSending) return;
 
-if (!activeChatId) startChat();
+  if (!activeChatId) startChat();
 
-showChat();
+  const chat = chats.find(item => item.id === activeChatId);
+  if (!chat) return;
 
-const chat = chats.find(item => item.id === activeChatId);
-if (!chat) return;
+  isSending = true;
+  showChat();
 
-isSending = true;
+  addMessage('user', text);
 
-addMessage('user', text);
+  if (input) {
+    input.value = '';
+    input.style.height = 'auto';
+  }
 
-if (input) {
-input.value = '';
-input.style.height = 'auto';
-}
+  if (sendBtn) sendBtn.disabled = true;
 
-if (sendBtn) sendBtn.disabled = true;
-
-const loading = addMessage(
-'assistant',
-'هوشینو در حال فکر کردنه... ✨',
-false
-);
-
-try {
-const history = chat.messages.slice(0, -1).slice(-10).map(item => ({
-role: item.role,
-content: item.text
-}));
-
-const controller = new AbortController();
-const timeout = setTimeout(() => controller.abort(), 60000);
-
-let response;
-
-try {
-  response = await fetch(API_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      message: text,
-      messages: history
-    }),
-    signal: controller.signal
-  });
-} finally {
-  clearTimeout(timeout);
-}
-
-const raw = await response.text();
-let data;
-
-try {
-  data = JSON.parse(raw);
-} catch (error) {
-  throw new Error('پاسخ سرور قابل خواندن نیست.');
-}
-
-if (!response.ok) {
-  throw new Error(
-    data.error || data.message || 'خطای سرور: ' + response.status
+  const loading = addMessage(
+    'assistant',
+    'هوشینو در حال فکر کردنه... ✨',
+    false
   );
-}
 
-const answer =
-  data.response ||
-  data.reply ||
-  data.output_text ||
-  data.choices?.[0]?.message?.content ||
-  data.result?.response ||
-  data.result?.choices?.[0]?.message?.content;
+  try {
+    const history = chat.messages.slice(0, -1).slice(-10).map(item => ({
+      role: item.role,
+      content: item.text
+    }));
 
-if (!answer || typeof answer !== 'string') {
-  throw new Error('پاسخ هوش مصنوعی دریافت نشد.');
-}
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 60000);
 
-if (loading) loading.remove();
+    let response;
 
-addMessage('assistant', answer);
+    try {
+      response = await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: text,
+          messages: history
+        }),
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
 
-} catch (error) {
-if (loading) loading.remove();
+    const raw = await response.text();
 
-const message = error.name === 'AbortError'
-  ? 'زمان پاسخ‌گویی سرور تمام شد. دوباره تلاش کن.'
-  : error.message;
+    let data;
 
-addMessage(
-  'assistant',
-  'در اتصال به موتور هوشینو مشکلی پیش آمد.\n' + message
-);
+    try {
+      data = JSON.parse(raw);
+    } catch (error) {
+      throw new Error('پاسخ سرور قابل خواندن نیست.');
+    }
 
-console.error('HOSHINO ERROR:', error);
+    if (!response.ok) {
+      throw new Error(
+        data.error || data.message || 'خطای سرور: ' + response.status
+      );
+    }
 
-} finally {
-isSending = false;
+    const answer =
+      data.response ||
+      data.reply ||
+      data.output_text ||
+      data.choices?.[0]?.message?.content ||
+      data.result?.response ||
+      data.result?.choices?.[0]?.message?.content;
 
-if (sendBtn) sendBtn.disabled = false;
-if (input) input.focus();
+    if (typeof answer !== 'string' || !answer.trim()) {
+      throw new Error('پاسخ هوش مصنوعی دریافت نشد.');
+    }
 
-}
+    if (loading) loading.remove();
+
+    addMessage('assistant', answer);
+
+  } catch (error) {
+    if (loading) loading.remove();
+
+    const message = error.name === 'AbortError'
+      ? 'زمان پاسخ‌گویی سرور تمام شد.'
+      : error.message;
+
+    addMessage(
+      'assistant',
+      'در اتصال به موتور هوشینو مشکلی پیش آمد.\n' + message
+    );
+
+    console.error('HOSHINO ERROR:', error);
+
+  } finally {
+    isSending = false;
+
+    if (sendBtn) sendBtn.disabled = false;
+    if (input) input.focus();
+  }
 }
 
 if (form) {
-form.addEventListener('submit', event => {
-event.preventDefault();
-send(input ? input.value : '');
-});
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    send(input ? input.value : '');
+  });
 }
 
 if (input) {
-input.addEventListener('input', () => {
-input.style.height = 'auto';
-input.style.height = Math.min(input.scrollHeight, 140) + 'px';
-});
+  input.addEventListener('input', () => {
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+  });
 }
 
 document.querySelectorAll('[data-prompt]').forEach(button => {
-button.addEventListener('click', () => {
-send(button.dataset.prompt);
-});
+  button.addEventListener('click', () => {
+    send(button.dataset.prompt);
+  });
 });
 
 const newChatButton = $('#newChat');
 
 if (newChatButton) {
-newChatButton.addEventListener('click', () => {
-startChat();
-showChat();
-closeSidebar();
-});
+  newChatButton.addEventListener('click', () => {
+    startChat();
+    showChat();
+    closeSidebar();
+  });
 }
 
 function closeSidebar() {
-const sidebar = $('#sidebar');
-const backdrop = $('#backdrop');
+  const sidebar = $('#sidebar');
+  const backdrop = $('#backdrop');
 
-if (sidebar) sidebar.classList.remove('open');
-if (backdrop) backdrop.classList.remove('show');
+  if (sidebar) sidebar.classList.remove('open');
+  if (backdrop) backdrop.classList.remove('show');
 }
 
 const menuButton = $('#menuBtn');
 
 if (menuButton) {
-menuButton.addEventListener('click', () => {
-const sidebar = $('#sidebar');
-const backdrop = $('#backdrop');
+  menuButton.addEventListener('click', () => {
+    const sidebar = $('#sidebar');
+    const backdrop = $('#backdrop');
 
-if (sidebar) sidebar.classList.add('open');
-if (backdrop) backdrop.classList.add('show');
-
-});
+    if (sidebar) sidebar.classList.add('open');
+    if (backdrop) backdrop.classList.add('show');
+  });
 }
 
 const backdrop = $('#backdrop');
 
 if (backdrop) {
-backdrop.addEventListener('click', closeSidebar);
+  backdrop.addEventListener('click', closeSidebar);
 }
 
 const brand = document.querySelector('.mobile-brand');
 
 if (brand) {
-brand.addEventListener('click', showDashboard);
+  brand.addEventListener('click', showDashboard);
 }
 
 renderHistory();
