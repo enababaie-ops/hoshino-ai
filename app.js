@@ -24,9 +24,42 @@ function save() {
   try {
     localStorage.setItem('hoshino_chats', JSON.stringify(chats));
   } catch (error) {
-    console.error(error);
+    console.error('Storage error:', error);
   }
   renderHistory();
+}
+
+// نمایش متن با قالب‌بندی امن
+function formatMessage(element, text) {
+  const parts = String(text).split(
+    /(\*\*[^*]+\*\*|`[^`]+`|\n)/g
+  );
+
+  parts.forEach(part => {
+    if (!part) return;
+
+    if (part === '\n') {
+      element.appendChild(document.createElement('br'));
+    } else if (
+      part.startsWith('**') &&
+      part.endsWith('**')
+    ) {
+      const strong = document.createElement('strong');
+      strong.textContent = part.slice(2, -2);
+      element.appendChild(strong);
+    } else if (
+      part.startsWith('`') &&
+      part.endsWith('`')
+    ) {
+      const code = document.createElement('code');
+      code.textContent = part.slice(1, -1);
+      element.appendChild(code);
+    } else {
+      element.appendChild(
+        document.createTextNode(part)
+      );
+    }
+  });
 }
 
 function renderHistory() {
@@ -40,7 +73,11 @@ function renderHistory() {
     button.type = 'button';
     button.className = 'history-item';
     button.textContent = chat.title || 'گفت‌وگو';
-    button.addEventListener('click', () => loadChat(chat.id));
+
+    button.addEventListener('click', () => {
+      loadChat(chat.id);
+    });
+
     box.appendChild(button);
   });
 }
@@ -91,10 +128,12 @@ function addMessage(role, text, store = true) {
 
   const bubble = document.createElement('div');
   bubble.className = 'bubble';
-  bubble.textContent = String(text);
+
+  formatMessage(bubble, text);
 
   row.appendChild(avatar);
   row.appendChild(bubble);
+
   messagesEl.appendChild(row);
 
   if (chatArea) {
@@ -168,13 +207,19 @@ async function send(text) {
   );
 
   try {
-    const history = chat.messages.slice(0, -1).slice(-10).map(item => ({
-      role: item.role,
-      content: item.text
-    }));
+    const history = chat.messages
+      .slice(0, -1)
+      .slice(-10)
+      .map(item => ({
+        role: item.role,
+        content: item.text
+      }));
 
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 60000);
+
+    const timeout = setTimeout(() => {
+      controller.abort();
+    }, 60000);
 
     let response;
 
@@ -206,7 +251,9 @@ async function send(text) {
 
     if (!response.ok) {
       throw new Error(
-        data.error || data.message || 'خطای سرور: ' + response.status
+        data.error ||
+        data.message ||
+        'خطای سرور: ' + response.status
       );
     }
 
@@ -218,7 +265,10 @@ async function send(text) {
       data.result?.response ||
       data.result?.choices?.[0]?.message?.content;
 
-    if (typeof answer !== 'string' || !answer.trim()) {
+    if (
+      typeof answer !== 'string' ||
+      !answer.trim()
+    ) {
       throw new Error('پاسخ هوش مصنوعی دریافت نشد.');
     }
 
@@ -258,7 +308,9 @@ if (form) {
 if (input) {
   input.addEventListener('input', () => {
     input.style.height = 'auto';
-    input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+
+    input.style.height =
+      Math.min(input.scrollHeight, 140) + 'px';
   });
 }
 
